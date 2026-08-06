@@ -1,0 +1,171 @@
+=====================================
+QUICK IMAGE SETUP - 60 SECONDS
+=====================================
+
+STEP 1: Open File
+  File: /js/data.js
+  Editor: VS Code (or any text editor)
+
+STEP 2: Find Image Lines
+  Search for: image:
+  You'll see 10 lines like:
+  
+  image: 'https://images.unsplash.com/photo-XXX...',
+
+STEP 3: Replace Each URL
+
+BEFORE (Current):
+  image: 'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&h=300&fit=crop',
+
+AFTER (Your Image):
+  image: 'YOUR_IMAGE_URL_OR_PATH_HERE',
+
+STEP 4: Save & Refresh
+  Ctrl+S to save
+  Ctrl+Shift+R to hard refresh browser
+  Go to Map page
+  See your images!
+
+=====================================
+WHERE ARE THE IMAGE LINES?
+=====================================
+
+The 10 stations in /js/data.js:
+
+Line 20:  Station 1 - Tata Power BKC
+Line 34:  Station 2 - Statiq Andheri
+Line 48:  Station 3 - ChargeZone Powai
+Line 62:  Station 4 - Ather Grid Lower Parel
+Line 76:  Station 5 - BP Pulse Worli
+Line 90:  Station 6 - Tata Power Colaba
+Line 104: Station 7 - Magniq Malad
+Line 118: Station 8 - Statiq Vashi
+Line 132: Station 9 - ChargeZone Thane
+Line 146: Station 10 - Ather Grid Borivali
+
+Each line is:
+  image: 'REPLACE_ME',
+
+=====================================
+3 EASY WAYS TO ADD IMAGES
+=====================================
+
+METHOD 1: Unsplash (Free, Easy)
+  1. Go to unsplash.com
+  2. Search "EV charging"
+  3. Copy image URL
+  4. Paste: image: 'https://images.unsplash.com/photo-XXX'
+
+METHOD 2: Local Files
+  1. Create /images folder in eevee/
+  2. Put your JPG/PNG files there
+  3. Paste: image: './images/station-1.jpg'
+
+METHOD 3: Google Drive/Imgur/Anywhere
+  1. Get direct image link
+  2. Paste: image: 'https://...'
+
+=====================================
+EXAMPLE - BEFORE & AFTER
+=====================================
+
+BEFORE (/js/data.js line 20):
+{
+  id: 1,
+  name: 'Tata Power EV Charging Station',
+  locality: 'BKC',
+  address: 'G Block, Bandra Kurla Complex...',
+  lat: 19.0658,
+  lng: 72.8683,
+  pricePerKwh: 18,
+  chargerType: 'DC Fast',
+  totalSlots: 7,
+  acSlots: 3,
+  dcSlots: 4,
+  image: 'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&h=300&fit=crop',
+},
+
+AFTER (YOUR CUSTOM IMAGE):
+{
+  id: 1,
+  name: 'Tata Power EV Charging Station',
+  locality: 'BKC',
+  address: 'G Block, Bandra Kurla Complex...',
+  lat: 19.0658,
+  lng: 72.8683,
+  pricePerKwh: 18,
+  chargerType: 'DC Fast',
+  totalSlots: 7,
+  acSlots: 3,
+  dcSlots: 4,
+  image: './images/bkc-station.jpg',
+},
+
+THAT'S IT!
+
+=====================================
+VALID IMAGE URLs
+=====================================
+
+Unsplash:
+  https://images.unsplash.com/photo-1617469767537-b85461a1ffbb
+
+Local file:
+  ./images/my-station.jpg
+
+Google Drive:
+  https://lh3.google.com/d/FILE_ID/view
+
+Imgur:
+  https://i.imgur.com/abc123.jpg
+
+Any website:
+  https://example.com/image.jpg
+
+=====================================
+PLACEHOLDER WHILE EDITING
+=====================================
+
+Don't have images yet?
+  App shows default placeholder image
+  Teal gradient background
+  "Charging Station" text
+
+Your stations still work!
+  No errors
+  No broken images
+  Just add URLs when ready
+
+=====================================
+HOW IT WORKS IN THE APP
+=====================================
+
+In /js/components.js (line 54):
+
+const imageUrl = station.image || 'default_placeholder';
+
+This means:
+  IF station.image exists → use it
+  IF NOT → show placeholder
+
+So you can add images anytime!
+  Edit /js/data.js
+  Save file
+  Refresh browser
+  New images appear
+
+No other code changes needed!
+
+=====================================
+DONE!
+=====================================
+
+That's all! 
+
+Your image placeholders are ready.
+Just paste your URLs in /js/data.js
+
+Questions? See:
+  - IMAGE_LOCATIONS_GUIDE.md (detailed)
+  - IMAGE_PLACEHOLDER_GUIDE.md (full guide)
+

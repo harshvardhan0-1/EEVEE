@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEVEE Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div id="app"></div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/simulators.js"></script>
+    
+    <script>
+        // Manual initialization
+        console.log('Starting initialization...');
+        
+        try {
+            // Init app state
+            app.init();
+            console.log('✅ App state initialized');
+            
+            // Start simulators
+            simulators.start();
+            console.log('✅ Simulators started');
+            
+            // Render first page
+            console.log('Current page:', app.currentPage);
+            renderMap();
+            console.log('✅ Map rendered');
+            
+        } catch(err) {
+            console.error('❌ ERROR:', err);
+            console.error('Stack:', err.stack);
+            document.getElementById('app').innerHTML = `<h1 style="padding: 2rem; color: red;">Error: ${err.message}</h1><pre style="color: red;">${err.stack}</pre>`;
+        }
+    </script>
+</body>
+</html>
