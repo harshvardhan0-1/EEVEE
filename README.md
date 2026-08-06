@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EEVEE – Smart EV Parking & Charging Platform
 
 A fully functional interactive prototype for discovering, reserving, and managing EV charging slots in Mumbai.
@@ -93,3 +94,7 @@ Then connect to Vercel (no configuration needed—it detects static sites automa
 ---
 
 **Built with ❤️ for portfolio + learning**
+=======
+# EEVEE
+Smart EV Charging Platform
+>>>>>>> 607334135f22cecba37a05018d664d54d961beef
